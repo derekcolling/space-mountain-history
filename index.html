@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Mountain — A History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --deep: #0a0a1a;
+      --glow: #4fc3f7;
+      --glow-dim: rgba(79, 195, 247, 0.15);
+      --white: #f0f0f5;
+      --muted: #8a8aa0;
+      --accent: #7c4dff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--deep);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* ---- STARS ---- */
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 30% 70%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 15% 90%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 45% 55%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 60% 85%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 25% 45%, rgba(255,255,255,0.5), transparent);
+      animation: drift 120s linear infinite;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-30px); }
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 1;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.pexels.com/photos/956981/milky-way-starry-sky-night-sky-star-956981.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940') center/cover no-repeat;
+      opacity: 0.2;
+      z-index: -1;
+    }
+
+    .hero-badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--glow);
+      border: 1px solid var(--glow-dim);
+      padding: 0.5rem 1.5rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--white) 0%, var(--glow) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      font-weight: 300;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .scroll-hint span {
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--glow), transparent);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ---- SECTIONS ---- */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .section-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--glow);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    section h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    section p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      max-width: 680px;
+    }
+
+    /* ---- TIMELINE ---- */
+    .timeline {
+      position: relative;
+      padding-left: 3rem;
+      margin-top: 3rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--glow), var(--accent), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -3rem;
+      top: 0.5rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--glow);
+      box-shadow: 0 0 12px var(--glow), 0 0 30px rgba(79, 195, 247, 0.3);
+    }
+
+    .timeline-year {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      color: var(--glow);
+      letter-spacing: 3px;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ---- STATS ---- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: border-color 0.3s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--glow-dim);
+    }
+
+    .stat-number {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--glow);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* ---- IMAGE BREAK ---- */
+    .image-break {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 50vh;
+      min-height: 300px;
+      overflow: hidden;
+    }
+
+    .image-break img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+    }
+
+    .image-break .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, var(--deep), transparent 20%, transparent 80%, var(--deep));
+    }
+
+    .image-break .caption {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ---- FACTS ---- */
+    .facts-list {
+      list-style: none;
+      margin-top: 2rem;
+    }
+
+    .facts-list li {
+      position: relative;
+      padding: 1.5rem 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    .facts-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--glow);
+      font-weight: 700;
+    }
+
+    .facts-list li strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    /* ---- QUOTE ---- */
+    .quote-block {
+      margin: 4rem 0;
+      padding: 2.5rem;
+      border-left: 2px solid var(--glow);
+      background: rgba(79, 195, 247, 0.03);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .quote-block blockquote {
+      font-size: 1.3rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    .quote-block cite {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: normal;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    footer a {
+      color: var(--glow);
+      text-decoration: none;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 600px) {
+      .hero { min-height: 90vh; padding: 1.5rem; }
+      section { padding: 4rem 1.5rem; }
+      .timeline { padding-left: 2rem; }
+      .timeline-item::before { left: -2rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .stat-card { padding: 1.5rem 1rem; }
+      .quote-block { padding: 1.5rem; }
+      .image-break { height: 35vh; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Disneyland · Tomorrowland</div>
+  <h1>Space<br>Mountain</h1>
+  <p>The story of how a roller coaster in total darkness became one of the most iconic attractions ever built.</p>
+  <div class="scroll-hint">
+    Scroll
+    <span></span>
+  </div>
+</header>
+
+<!-- ORIGIN -->
+<section>
+  <span class="section-label">The Beginning</span>
+  <h2>Born from the stars</h2>
+  <p>In 1975, construction began on an ambitious new addition to Tomorrowland — an indoor roller coaster that would send riders hurtling through outer space in total darkness. It was unlike anything Disney had attempted before.</p>
+  <p>El Niño storms battered Southern California and delayed the project for months. But on a warm day in May 1977, Space Mountain finally opened its doors. The line stretched all the way to Main Street, U.S.A.</p>
+  <p>Among the very first riders: astronauts John Glenn and Alan Shepard — men who had actually been to space.</p>
+</section>
+
+<!-- IMAGE -->
+<div class="image-break">
+  <img src="https://images.pexels.com/photos/821644/pexels-photo-821644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Deep space" loading="lazy">
+  <div class="overlay"></div>
+  <div class="caption">Photo · Pexels</div>
+</div>
+
+<!-- TIMELINE -->
+<section>
+  <span class="section-label">Timeline</span>
+  <h2>Five decades of flight</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">1975</div>
+      <h3>Construction Begins</h3>
+      <p>Work starts in Tomorrowland, adjacent to the Mission to Mars attraction. The futuristic white cone structure begins to rise.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1977</div>
+      <h3>Grand Opening</h3>
+      <p>Space Mountain opens in May after weather delays. Astronauts John Glenn and Alan Shepard take the inaugural ride. It instantly becomes an E-Ticket attraction.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1998</div>
+      <h3>Sound in the Dark</h3>
+      <p>A new onboard surround-sound system is installed as part of the Tomorrowland redesign, adding a rich audio layer to the ride experience for the first time.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2003 – 2005</div>
+      <h3>The Great Renovation</h3>
+      <p>A massive two-year overhaul for Disneyland's 50th anniversary. New rocket vehicles, digital special effects, and a completely re-scored soundtrack transform the ride.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">July 15, 2005</div>
+      <h3>Relaunch</h3>
+      <p>Space Mountain reopens as part of "The Happiest Homecoming on Earth" celebration — state-of-the-art and ready for the next generation.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">Present</div>
+      <h3>Seasonal Transformations</h3>
+      <p>The ride is regularly re-themed for Halloween and holiday events, proving that even after five decades, Space Mountain keeps evolving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section>
+  <span class="section-label">By The Numbers</span>
+  <h2>The specs</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-number">1977</span>
+      <span class="stat-label">Year Opened</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">32</span>
+      <span class="stat-label">MPH Top Speed</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">2:45</span>
+      <span class="stat-label">Ride Duration</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">118</span>
+      <span class="stat-label">Feet Tall</span>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE -->
+<div class="image-break">
+  <img src="https://images.pexels.com/photos/956999/milky-way-starry-sky-night-sky-star-956999.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Stars" loading="lazy">
+  <div class="overlay"></div>
+  <div class="caption">Photo · Pexels</div>
+</div>
+
+<!-- DESIGN -->
+<section>
+  <span class="section-label">Design</span>
+  <h2>Engineering the impossible</h2>
+  <p>The iconic white cone isn't just a building — it's a landmark that defines Tomorrowland's skyline. Inside, the track winds through complete darkness, using the absence of light as its greatest special effect.</p>
+  <p>The 2005 renovation introduced a new generation of rocket vehicles and digital projections that turned empty space into a star field. The all-new soundtrack — synchronized to every twist and drop — made the ride feel like a score-driven film you happen to be inside of.</p>
+
+  <div class="quote-block">
+    <blockquote>"Space Mountain pushed the boundaries of technology and creativity, influencing the design of themed attractions worldwide."</blockquote>
+    <cite>— Disney Imagineering</cite>
+  </div>
+</section>
+
+<!-- NOTABLE FACTS -->
+<section>
+  <span class="section-label">Did You Know</span>
+  <h2>Notable facts</h2>
+  <ul class="facts-list">
+    <li><strong>Astronaut-approved.</strong> John Glenn and Alan Shepard rode Space Mountain on opening day — the only Disney ride to be inaugurated by actual space travelers.</li>
+    <li><strong>E-Ticket royalty.</strong> Space Mountain has held E-Ticket status (Disney's highest attraction tier) since the day it opened in 1977.</li>
+    <li><strong>Darkness is the feature.</strong> The ride only hits 32 mph — but in total darkness, it feels twice as fast. The design proves that perception beats physics.</li>
+    <li><strong>El Niño delayed the launch.</strong> Severe storms pushed the opening from the planned 1976 date to May 1977.</li>
+    <li><strong>It never stops changing.</strong> Seasonal re-themes for Halloween and holidays keep the experience fresh for repeat visitors, nearly 50 years later.</li>
+    <li><strong>Joe Fowler built it.</strong> The legendary Disney executive who turned Walt's visions into physical realities oversaw Space Mountain's construction.</li>
+  </ul>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built with love for the mountain in the dark.</p>
+  <p style="margin-top: 0.5rem;">Content sourced from Disney historical archives · Photos from <a href="https://www.pexels.com" target="_blank">Pexels</a></p>
+</footer>
+
+</body>
+</html>
